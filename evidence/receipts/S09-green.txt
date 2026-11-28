@@ -1,0 +1,7 @@
+receipt: S09-green
+utc: 2026-11-28T04:06:42Z
+command: -m pytest -q tests/test_s09_live_gate.py
+exit_code: 0
+--- output (tail) ---
+........                                                                 [100%]
+8 passed in 0.31s

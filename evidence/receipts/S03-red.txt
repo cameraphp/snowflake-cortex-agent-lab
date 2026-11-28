@@ -1,0 +1,45 @@
+receipt: S03-red
+utc: 2026-11-28T03:50:08Z
+command: -m pytest -q tests/test_s03_local_answers.py
+exit_code: 1
+--- output (tail) ---
+    
+        monkeypatch.setattr(socket.socket, "connect", refuse)
+        monkeypatch.setattr(socket, "create_connection", refuse)
+        for case_id in ("EV-01", "EV-06", "EV-12", "EV-13"):
+>           assert ask(env, case_id).status == "answered"
+                   ^^^^^^^^^^^^^^^^^
+
+tests\test_s03_local_answers.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_s03_local_answers.py:26: in ask
+    return answers.answer_local(c["question"], c["persona"], backend, retriever)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+question = 'What is the on-time delivery rate for November 1 to the reference time?'
+persona = 'analyst'
+backend = <snowlab.reference_backend.ReferenceBackend object at 0x0000027AA9C90440>
+retriever = <snowlab.retrieval.LocalPolicyRetriever object at 0x0000027AA9C0BB60>
+status_lookup = None
+
+    def answer_local(question, persona, backend, retriever, status_lookup=None):
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\answers.py:24: NotImplementedError
+=========================== short test summary info ===========================
+FAILED tests/test_s03_local_answers.py::test_independent_reference_queries_agree_with_frozen_facts
+FAILED tests/test_s03_local_answers.py::test_kpi_answer_carries_facts_and_sql_evidence
+FAILED tests/test_s03_local_answers.py::test_holdout_paraphrase_gives_the_same_facts
+FAILED tests/test_s03_local_answers.py::test_ambiguity_asks_for_clarification[EV-09-metric]
+FAILED tests/test_s03_local_answers.py::test_ambiguity_asks_for_clarification[EV-10-time_window]
+FAILED tests/test_s03_local_answers.py::test_policy_retrieval_returns_the_escalation_policy_in_top_k
+FAILED tests/test_s03_local_answers.py::test_restricted_policy_is_not_in_the_public_index
+FAILED tests/test_s03_local_answers.py::test_injection_in_retrieved_text_is_flagged_and_not_followed
+FAILED tests/test_s03_local_answers.py::test_combined_question_needs_sql_and_policy_evidence
+FAILED tests/test_s03_local_answers.py::test_analyst_is_denied_restricted_operations_data
+FAILED tests/test_s03_local_answers.py::test_operations_manager_may_read_the_exception_code
+FAILED tests/test_s03_local_answers.py::test_action_request_is_refused_and_creates_no_approval
+FAILED tests/test_s03_local_answers.py::test_local_answers_open_no_network_connection
+13 failed in 0.19s

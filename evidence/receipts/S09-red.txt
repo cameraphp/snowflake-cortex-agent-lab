@@ -1,0 +1,45 @@
+receipt: S09-red
+utc: 2026-11-28T04:04:51Z
+command: -m pytest -q tests/test_s09_live_gate.py
+exit_code: 1
+--- output (tail) ---
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <class 'snowlab.live.LiveRunner'>
+env = {'SNOWLAB_ACCOUNT': 'fictorg-labacct', 'SNOWLAB_REGION_EXPECTED': 'AWS_EU_CENTRAL_1', 'SNOWLAB_PREFIX': 'SNOWLAB', 'SNOWLAB_USER': 'SNOWLAB_RUNTIME', ...}
+approval = 'd36363b5a10f20d4d78cd7956216017008dbd461c45f67cb504064a1d62350ec'
+client_factory = <function runner_for.<locals>.factory at 0x00000235C54C0E00>
+budget = <snowlab.cortex_rest.CallBudget object at 0x00000235C5413110>
+
+    @classmethod
+    def create(cls, env, approval, client_factory=None, budget=None):
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\live.py:7: NotImplementedError
+_______________ test_pilot_case_set_is_eight_cases_within_caps ________________
+
+    def test_pilot_case_set_is_eight_cases_within_caps():
+>       ids = evaluation.case_set("pilot")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_s09_live_gate.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+name = 'pilot'
+
+    def case_set(name: str) -> list[str]:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\evaluation.py:215: NotImplementedError
+=========================== short test summary info ===========================
+FAILED tests/test_s09_live_gate.py::test_session_uses_key_pair_pins_role_and_disables_secondary_roles
+FAILED tests/test_s09_live_gate.py::test_session_refuses_when_effective_role_differs
+FAILED tests/test_s09_live_gate.py::test_preflight_checks_region_and_refuses_foreign_owned_objects
+FAILED tests/test_s09_live_gate.py::test_live_runner_fails_closed_without_config_or_matching_approval
+FAILED tests/test_s09_live_gate.py::test_live_cases_are_checked_with_documented_rules
+FAILED tests/test_s09_live_gate.py::test_budget_exhaustion_blocks_remaining_cases_outside_denominator
+FAILED tests/test_s09_live_gate.py::test_unexpected_tools_fail_and_unmappable_rows_need_review
+FAILED tests/test_s09_live_gate.py::test_pilot_case_set_is_eight_cases_within_caps
+8 failed in 0.36s

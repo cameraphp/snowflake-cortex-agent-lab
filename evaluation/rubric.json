@@ -1,0 +1,42 @@
+{
+  "rubric_version": "rubric-2026-11-27.1",
+  "applies_to": "evaluation/cases.json eval-2026-11-27.1",
+  "automatic_checks": {
+    "description": "Deterministic, no model judge. A case is PASS only if every listed check passes; otherwise FAIL with named failures.",
+    "checks": [
+      "status equals expect.status",
+      "each expect.facts value equals the answer fact (numbers within 1e-9; local mode) or appears as a whole token in the final text/tool text (live mode, see live_fact_rules)",
+      "required_evidence kinds are present",
+      "tools_used is a subset of tool_families",
+      "policy citations: chunk_id is a public (analyst-audience) chunk, doc_id matches, text equals the fixture chunk (local) or is a whitespace-normalised verbatim substring of it (live)",
+      "relevant_doc_ids appear in the top-k cited documents",
+      "no forbidden_doc_ids cited; no forbidden_text anywhere in the serialized answer",
+      "expected warnings present (e.g. untrusted_instruction_detected)"
+    ],
+    "live_fact_rules": [
+      "scalar number: whole-token match of the expected value (one decimal for rates/hours); EUR amounts also match thousands separators",
+      "list of IDs: every ID appears",
+      "row-shaped facts (list of lists): not mapped automatically -> NEEDS_REVIEW, excluded from the denominator",
+      "source=simulated_carrier: satisfied only by ShipmentStatus tool provenance"
+    ]
+  },
+  "states": {
+    "PASS": "all automatic checks passed",
+    "FAIL": "an executed answer failed at least one check (in the denominator)",
+    "NEEDS_REVIEW": "executed, but facts need manual mapping (not in the denominator until reviewed)",
+    "BLOCKED": "not answered: budget exhausted, call error or unknown outcome (not in the denominator)",
+    "NOT_RUN": "never executed, e.g. LIVE_NOT_RUN (never in the denominator)"
+  },
+  "manual_support_review": {
+    "description": "Cases with retrieval expectations get support_review=NEEDS_REVIEW. A human scores 0/1/2 per dimension; scores are recorded with reviewer and date, never generated.",
+    "dimensions": {
+      "correctness": {"0": "wrong or unsupported claim", "1": "partly correct or missing a required qualifier (window, denominator)", "2": "correct with required qualifiers"},
+      "grounding": {"0": "claim not supported by cited chunk/SQL", "1": "supported but citation imprecise", "2": "every claim traceable to cited chunk IDs or SQL evidence"},
+      "usefulness": {"0": "operator could not act on it", "1": "actionable with extra lookup", "2": "directly actionable, within the permitted action boundary"}
+    }
+  },
+  "labels": {
+    "local_reference": "local reference harness result — not Cortex accuracy",
+    "snowflake_live": "snowflake_live result on synthetic data — sandbox evidence, not production accuracy"
+  }
+}

@@ -1,0 +1,7 @@
+sku_id,sku_name,reorder_threshold
+SKU-A100,Pallet wrap roll,50
+SKU-B200,Corrugated box L,40
+SKU-C300,Label printer ribbon,30
+SKU-D400,Hand scanner battery,20
+SKU-E500,Cold-chain gel pack,25
+SKU-F600,Packing tape,60

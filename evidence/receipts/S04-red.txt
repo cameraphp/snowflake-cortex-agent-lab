@@ -1,0 +1,45 @@
+receipt: S04-red
+utc: 2026-11-28T03:52:07Z
+command: -m pytest -q tests/test_s04_mcp_stdio.py
+exit_code: 1
+--- output (tail) ---
+E       NotImplementedError
+
+src\snowlab\carrier_mcp_client.py:5: NotImplementedError
+__________ ERROR at setup of test_transient_failure_is_retried_once ___________
+
+    @pytest.fixture(scope="module")
+    def smoke():
+>       return client.run_smoke()
+               ^^^^^^^^^^^^^^^^^^
+
+tests\test_s04_mcp_stdio.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def run_smoke():
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\carrier_mcp_client.py:5: NotImplementedError
+__________ ERROR at setup of test_timeout_is_bounded_and_not_retried __________
+
+    @pytest.fixture(scope="module")
+    def smoke():
+>       return client.run_smoke()
+               ^^^^^^^^^^^^^^^^^^
+
+tests\test_s04_mcp_stdio.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def run_smoke():
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\carrier_mcp_client.py:5: NotImplementedError
+=========================== short test summary info ===========================
+ERROR tests/test_s04_mcp_stdio.py::test_initialize_and_discovery_over_a_real_subprocess
+ERROR tests/test_s04_mcp_stdio.py::test_valid_lookup_returns_bounded_simulated_data_and_flags_poisoned_text
+ERROR tests/test_s04_mcp_stdio.py::test_unknown_and_invalid_inputs_are_tool_errors
+ERROR tests/test_s04_mcp_stdio.py::test_transient_failure_is_retried_once - N...
+ERROR tests/test_s04_mcp_stdio.py::test_timeout_is_bounded_and_not_retried - ...
+5 errors in 0.12s

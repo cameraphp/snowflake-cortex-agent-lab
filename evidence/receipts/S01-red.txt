@@ -1,0 +1,45 @@
+receipt: S01-red
+utc: 2026-11-28T03:45:54Z
+command: -m pytest -q tests/test_s01_fixture_kpi.py
+exit_code: 1
+--- output (tail) ---
+tests\test_s01_fixture_kpi.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <snowlab.reference_backend.ReferenceBackend object at 0x0000024C915E06E0>
+
+    def inventory_risk(self):
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\reference_backend.py:27: NotImplementedError
+________________ test_order_value_is_aggregated_at_order_grain ________________
+
+ref = <snowlab.reference_backend.ReferenceBackend object at 0x0000024C915E06E0>
+
+    def test_order_value_is_aggregated_at_order_grain(ref):
+>       assert ref.order_value_total(warehouse_id="WH-AMS") == "3840.00"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_s01_fixture_kpi.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <snowlab.reference_backend.ReferenceBackend object at 0x0000024C915E06E0>
+warehouse_id = 'WH-AMS'
+
+    def order_value_total(self, warehouse_id=None):
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\reference_backend.py:30: NotImplementedError
+=========================== short test summary info ===========================
+FAILED tests/test_s01_fixture_kpi.py::test_fixture_counts_keys_and_integrity
+FAILED tests/test_s01_fixture_kpi.py::test_fixture_integrity_detects_a_dangling_reference
+FAILED tests/test_s01_fixture_kpi.py::test_on_time_rate_default_window - NotI...
+FAILED tests/test_s01_fixture_kpi.py::test_on_time_rate_by_warehouse_and_ranking
+FAILED tests/test_s01_fixture_kpi.py::test_zero_denominator_is_not_available_and_a_real_zero_is_zero
+FAILED tests/test_s01_fixture_kpi.py::test_overdue_in_transit_uses_strict_reference_boundary
+FAILED tests/test_s01_fixture_kpi.py::test_delivery_delay_of_late_shipments
+FAILED tests/test_s01_fixture_kpi.py::test_inventory_risk_strictly_below_threshold
+FAILED tests/test_s01_fixture_kpi.py::test_order_value_is_aggregated_at_order_grain
+9 failed in 0.25s

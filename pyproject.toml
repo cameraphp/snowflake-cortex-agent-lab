@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snowflake-cortex-agent-lab"
+version = "0.1.0"
+description = "Independent lab: governed supply-chain answers with Snowflake Cortex artifacts and a local reference harness (synthetic data)."
+readme = "README.md"
+requires-python = ">=3.12"
+# Exact pins for direct dependencies; requirements.lock pins the full tree.
+dependencies = [
+  "mcp==2.3.0",
+  "sqlglot==30.35.0",
+  "httpx==0.29.0",
+]
+
+[project.optional-dependencies]
+snowflake = ["snowflake-connector-python==5.2.0"]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[project.scripts]
+snowlab = "snowlab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --basetemp=.lab-runtime/pytest -m 'not live'"
+markers = [
+  "live: talks to a real Snowflake account; opt-in only (pytest -m live with approved config)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101", "S603", "S607", "S608"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S108"]

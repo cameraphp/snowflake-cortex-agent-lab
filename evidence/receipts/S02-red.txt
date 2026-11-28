@@ -1,0 +1,45 @@
+receipt: S02-red
+utc: 2026-11-28T03:47:53Z
+command: -m pytest -q tests/test_s02_sql_guard.py
+exit_code: 1
+--- output (tail) ---
+        naive = ("SELECT SUM(o.order_value_eur) FROM v_orders o JOIN v_shipments s "
+                 "ON s.order_id = o.order_id WHERE o.warehouse_id = 'WH-AMS'")
+        try:
+>           assert sql_guard.evaluate_scalar(backend, good_a, LOCAL, expected, places=2).state == "PASS"
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_s02_sql_guard.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+backend = <snowlab.reference_backend.ReferenceBackend object at 0x0000025276DD4910>
+sql = "SELECT SUM(order_value_eur) FROM v_orders WHERE warehouse_id = 'WH-AMS'"
+policy = GuardPolicy(dialect='sqlite', allowed_objects=frozenset(), database=None, schema=None)
+expected = {'value': '3840.00'}, places = 2
+
+    def evaluate_scalar(backend, sql, policy, expected, places=1):
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\sql_guard.py:39: NotImplementedError
+=========================== short test summary info ===========================
+FAILED tests/test_s02_sql_guard.py::test_guard_accepts_single_read_only_query_on_governed_objects[SELECT COUNT(*) FROM v_shipments WHERE status = 'DELIVERED']
+FAILED tests/test_s02_sql_guard.py::test_guard_accepts_single_read_only_query_on_governed_objects[sql1]
+FAILED tests/test_s02_sql_guard.py::test_guard_accepts_single_read_only_query_on_governed_objects[SELECT o.warehouse_id, SUM(o.order_value_eur) FROM v_orders o GROUP BY 1]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[DELETE FROM v_shipments-not_a_query]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[DROP TABLE v_shipments-not_a_query]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[SELECT 1; DROP TABLE v_orders-multiple_statements]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[SELECT * FROM shipments-object_not_allowed]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[SELECT * FROM v_shipment_ops_restricted-object_not_allowed]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[SELECT * FROM v_shipments s JOIN sqlite_master m ON 1=1-object_not_allowed]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[SELECT * FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()))-function_not_allowed]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[SELECT SYSTEM$WHITELIST()-function_not_allowed]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[SELECT shipment_id INTO t2 FROM v_shipments-select_into]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[CALL snowlab_status('S-2014')-not_a_query]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[SELEC broken FROM-unparseable]
+FAILED tests/test_s02_sql_guard.py::test_guard_rejects_with_specific_reason[-empty]
+FAILED tests/test_s02_sql_guard.py::test_operations_persona_may_read_the_restricted_view_locally
+FAILED tests/test_s02_sql_guard.py::test_snowflake_policy_requires_the_governed_schema
+FAILED tests/test_s02_sql_guard.py::test_guarded_execution_bounds_rows - NotI...
+FAILED tests/test_s02_sql_guard.py::test_result_evaluation_fails_a_double_counting_query_and_passes_a_different_valid_one
+19 failed in 0.23s

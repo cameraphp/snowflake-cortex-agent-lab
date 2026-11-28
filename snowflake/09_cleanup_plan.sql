@@ -1,0 +1,14 @@
+-- 09 CLEANUP PLAN — never executed by snowlab. The operator runs it manually, and only for
+-- objects that the run manifest (.lab-runtime/live/manifest.json) records as
+-- created_by_this_lab = true. Never drop by name pattern; never drop a database because its
+-- name resembles the prefix. Dropping is a separate operator decision.
+-- USE ROLE {{P}}_OWNER;
+-- DROP AGENT IF EXISTS {{DB}}.AI.SUPPLY_CHAIN_AGENT;
+-- DROP CORTEX SEARCH SERVICE IF EXISTS {{DB}}.AI.PUBLIC_POLICY_SEARCH;
+-- DROP SEMANTIC VIEW IF EXISTS {{DB}}.AI.SUPPLY_CHAIN_SV;
+-- DROP PROCEDURE IF EXISTS {{DB}}.AI.GET_SHIPMENT_STATUS(VARCHAR);
+-- DROP DATABASE IF EXISTS {{DB}};          -- only if manifest: database created_by_this_lab
+-- DROP WAREHOUSE IF EXISTS {{WH}};         -- only if manifest: warehouse created_by_this_lab
+-- USE ROLE {{BOOTSTRAP_ROLE}};
+-- DROP ROLE IF EXISTS {{P}}_NOACCESS; DROP ROLE IF EXISTS {{P}}_ANALYST;
+-- DROP ROLE IF EXISTS {{P}}_OPS; DROP ROLE IF EXISTS {{P}}_OWNER;

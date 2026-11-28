@@ -1,0 +1,8 @@
+shipment_id,exception_code,ops_note,contact_alias
+S-2002,EXC-LATE-HUB,Missed hub cut-off at fictional Utrecht cross-dock,ops-contact-alpha
+S-2005,EXC-OVERDUE,Trailer held for fictional customs paperwork,ops-contact-alpha
+S-2011,EXC-LATE-LINEHAUL,Linehaul breakdown on fictional route MAD-ZGZ,ops-contact-bravo
+S-2012,EXC-DATA-GAP,Proof-of-delivery scan missing; carrier asked to resend,ops-contact-bravo
+S-2014,EXC-OVERDUE,Consignee closed; redelivery not yet booked,ops-contact-bravo
+S-2015,EXC-OVERDUE,Address query open with fictional consignee,ops-contact-bravo
+S-2023,EXC-OVERDUE,Late departure from fictional Lodz depot,ops-contact-charlie

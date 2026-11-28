@@ -1,0 +1,7 @@
+receipt: S04-green
+utc: 2026-11-28T03:53:50Z
+command: -m pytest -q tests/test_s04_mcp_stdio.py
+exit_code: 0
+--- output (tail) ---
+.....                                                                    [100%]
+5 passed in 4.44s

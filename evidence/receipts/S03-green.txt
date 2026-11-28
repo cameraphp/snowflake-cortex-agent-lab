@@ -1,0 +1,7 @@
+receipt: S03-green
+utc: 2026-11-28T03:52:06Z
+command: -m pytest -q tests/test_s03_local_answers.py
+exit_code: 0
+--- output (tail) ---
+.............                                                            [100%]
+13 passed in 0.17s

@@ -1,0 +1,45 @@
+receipt: S07-red
+utc: 2026-11-28T04:00:28Z
+command: -m pytest -q tests/test_s07_deploy_plan.py
+exit_code: 1
+--- output (tail) ---
+tests\test_s07_deploy_plan.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+config = <snowlab.deploy.LiveConfig object at 0x0000025D5ECB8B00>
+
+    def build_plan(config):
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\deploy.py:38: NotImplementedError
+__________ test_suspend_records_already_suspended_instead_of_failing __________
+
+    def test_suspend_records_already_suspended_instead_of_failing():
+>       plan = deploy.build_plan(config())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_s07_deploy_plan.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+config = <snowlab.deploy.LiveConfig object at 0x0000025D5EB5AF90>
+
+    def build_plan(config):
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\deploy.py:38: NotImplementedError
+=========================== short test summary info ===========================
+FAILED tests/test_s07_deploy_plan.py::test_identifiers_are_validated_before_substitution[snowlab]
+FAILED tests/test_s07_deploy_plan.py::test_identifiers_are_validated_before_substitution[SNOW-LAB]
+FAILED tests/test_s07_deploy_plan.py::test_identifiers_are_validated_before_substitution[XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX]
+FAILED tests/test_s07_deploy_plan.py::test_identifiers_are_validated_before_substitution[SNOWLAB;DROP]
+FAILED tests/test_s07_deploy_plan.py::test_identifiers_are_validated_before_substitution[1LAB]
+FAILED tests/test_s07_deploy_plan.py::test_identifiers_are_validated_before_substitution[]
+FAILED tests/test_s07_deploy_plan.py::test_rendered_sql_is_complete_ordered_and_non_destructive
+FAILED tests/test_s07_deploy_plan.py::test_bootstrap_statements_are_separated_from_runtime_deployment
+FAILED tests/test_s07_deploy_plan.py::test_plan_lists_objects_caps_and_a_digest_that_changes_with_caps
+FAILED tests/test_s07_deploy_plan.py::test_live_mode_fails_closed - NotImplem...
+FAILED tests/test_s07_deploy_plan.py::test_fixture_load_is_idempotent_and_conflicts_are_refused
+FAILED tests/test_s07_deploy_plan.py::test_suspend_records_already_suspended_instead_of_failing
+12 failed in 0.18s

@@ -1,0 +1,48 @@
+-- OPTIONAL Phase C — native Cortex Agent remote MCP connector. TEMPLATE ONLY.
+-- Status: BLOCKED_PREREQUISITE. Not executed by snowlab. Syntax from the MCP Connectors page
+-- (read 2026-11-28); re-check before use.
+--
+-- Prerequisites (all must exist and be approved by the operator first):
+--   1. A reachable HTTPS MCP server (tools capability) for the SIMULATED carrier, with a
+--      hostname using hyphens (no underscores). localhost/stdio and unauthenticated tunnels
+--      are NOT sufficient. snowlab's local stdio server is not this.
+--   2. An OAuth 2.0 provider for that server: client registered with redirect
+--      https://identity.snowflake.com/oauth2/callback, least scopes (read-only status),
+--      finite refresh-token lifetime.
+--   3. A role allowed to CREATE INTEGRATION (account-level) — separate, elevated approval.
+--   4. Client secret supplied out of band; never committed, logged or pasted into this file.
+--
+-- USE ROLE <integration_admin_role>;
+-- CREATE API INTEGRATION {{P}}_CARRIER_MCP_INT
+--   API_PROVIDER = external_mcp
+--   API_ALLOWED_PREFIXES = ('https://<carrier-mcp-host>/<path>')
+--   API_USER_AUTHENTICATION = (
+--     TYPE = OAUTH2
+--     OAUTH_CLIENT_ID = '<client-id>'
+--     OAUTH_CLIENT_SECRET = '<supplied-out-of-band>'
+--     OAUTH_TOKEN_ENDPOINT = 'https://<idp>/oauth2/token'
+--     OAUTH_AUTHORIZATION_ENDPOINT = 'https://<idp>/oauth2/authorize'
+--     OAUTH_CLIENT_AUTH_METHOD = CLIENT_SECRET_BASIC
+--     OAUTH_ALLOWED_SCOPES = ('carrier.status.read')
+--     OAUTH_REFRESH_TOKEN_VALIDITY = 86400
+--   )
+--   ENABLED = TRUE;
+-- GRANT USAGE ON INTEGRATION {{P}}_CARRIER_MCP_INT TO ROLE {{P}}_OWNER;
+--
+-- USE ROLE {{P}}_OWNER;
+-- CREATE EXTERNAL MCP SERVER {{DB}}.AI.CARRIER_MCP
+--   WITH DISPLAY_NAME = 'Simulated carrier (lab)'
+--   URL = 'https://<carrier-mcp-host>/<path>'
+--   API_INTEGRATION = {{P}}_CARRIER_MCP_INT;
+-- GRANT USAGE ON EXTERNAL MCP SERVER {{DB}}.AI.CARRIER_MCP TO ROLE {{P}}_ANALYST;
+-- GRANT USAGE ON INTEGRATION {{P}}_CARRIER_MCP_INT TO ROLE {{P}}_ANALYST;
+--
+-- Attach: ALTER AGENT {{DB}}.AI.SUPPLY_CHAIN_AGENT MODIFY LIVE VERSION SET SPECIFICATION $$ ...
+-- full spec from 06_agent_setup.sql plus:
+--   mcp_servers:
+--     - server_spec:
+--         name: "{{DB}}.AI.CARRIER_MCP"
+-- $$;   (the full spec replaces the old one; resend all tools)
+--
+-- Verified only with: a recorded agent run whose tool_use/tool_result names the MCP tool, plus
+-- a sanitized provider-side receipt of the same request. No agent -> MCP -> same-agent loops.

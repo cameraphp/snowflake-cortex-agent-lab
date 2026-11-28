@@ -1,0 +1,7 @@
+receipt: S05-green
+utc: 2026-11-28T03:54:46Z
+command: -m pytest -q tests/test_s05_action_ledger.py
+exit_code: 0
+--- output (tail) ---
+...........                                                              [100%]
+11 passed in 0.28s

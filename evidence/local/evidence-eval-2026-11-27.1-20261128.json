@@ -1,0 +1,17 @@
+{
+  "name": "evidence-eval-2026-11-27.1-20261128",
+  "remote_mcp": "BLOCKED_PREREQUISITE",
+  "manual": "UNVERIFIED (manual CoWork / Cortex Code steps not executed)",
+  "local": {
+    "run_id": "local_reference-20261128T041244Z-58dfdc",
+    "states": {
+      "PASS": 18
+    },
+    "eligible": 18,
+    "label": "local reference harness result — not Cortex accuracy",
+    "fixture_checksum": "7233aa8cd67b4e3fb1f4a040a8a643c76c0ed68f53d4087fd1e833d4c0f7cbde",
+    "definitions_version": "defs-2026-11-27.1",
+    "support_reviews_pending": 3
+  },
+  "live": "LIVE_NOT_RUN"
+}

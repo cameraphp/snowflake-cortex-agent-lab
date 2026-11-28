@@ -1,0 +1,45 @@
+receipt: S10-red
+utc: 2026-11-28T04:07:47Z
+command: -m pytest -q tests/test_s10_cli_and_roles.py
+exit_code: 1
+--- output (tail) ---
+
+argv = ['evaluate', '--mode', 'local_reference']
+
+    def main(argv=None):
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\cli.py:5: NotImplementedError
+____________ test_live_role_scenarios_cover_denials_and_allowances ____________
+
+    def test_live_role_scenarios_cover_denials_and_allowances():
+        plan = deploy.build_plan(deploy.LiveConfig.from_env(LIVE_ENV))
+>       checks = snowflake_sql.role_checks(plan)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_s10_cli_and_roles.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+plan = Plan(config=LiveConfig(account='fictorg-labacct', region_expected='AWS_EU_CENTRAL_1', prefix='SNOWLAB', user='SNOWLAB_...HAIN_AGENT TO ROLE SNOWLAB_OPS')], digest='d36363b5a10f20d4d78cd7956216017008dbd461c45f67cb504064a1d62350ec', extra={})
+
+    def role_checks(plan):
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\snowflake_sql.py:172: NotImplementedError
+=========================== short test summary info ===========================
+FAILED tests/test_s10_cli_and_roles.py::test_fixtures_validate_and_usage_errors
+FAILED tests/test_s10_cli_and_roles.py::test_ask_local_reference_returns_grounded_answer
+FAILED tests/test_s10_cli_and_roles.py::test_live_ask_fails_closed_without_config_or_approval
+FAILED tests/test_s10_cli_and_roles.py::test_evaluate_local_writes_report_and_live_records_not_run
+FAILED tests/test_s10_cli_and_roles.py::test_snowflake_plan_is_offline_and_reports_approvability
+FAILED tests/test_s10_cli_and_roles.py::test_snowflake_live_commands_refuse_before_connecting[preflight]
+FAILED tests/test_s10_cli_and_roles.py::test_snowflake_live_commands_refuse_before_connecting[deploy]
+FAILED tests/test_s10_cli_and_roles.py::test_snowflake_live_commands_refuse_before_connecting[validate]
+FAILED tests/test_s10_cli_and_roles.py::test_snowflake_live_commands_refuse_before_connecting[suspend]
+FAILED tests/test_s10_cli_and_roles.py::test_action_commands_enforce_persona_binding_and_idempotency
+FAILED tests/test_s10_cli_and_roles.py::test_mcp_smoke_command - NotImplement...
+FAILED tests/test_s10_cli_and_roles.py::test_report_writes_versioned_sanitized_summary
+FAILED tests/test_s10_cli_and_roles.py::test_live_role_scenarios_cover_denials_and_allowances
+13 failed in 0.29s

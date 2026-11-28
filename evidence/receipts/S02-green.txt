@@ -1,0 +1,7 @@
+receipt: S02-green
+utc: 2026-11-28T03:49:21Z
+command: -m pytest -q tests/test_s02_sql_guard.py
+exit_code: 0
+--- output (tail) ---
+...................                                                      [100%]
+19 passed in 0.22s

@@ -1,0 +1,45 @@
+receipt: S08-red
+utc: 2026-11-28T04:02:42Z
+command: -m pytest -q tests/test_s08_cortex_rest.py
+exit_code: 1
+--- output (tail) ---
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_s08_cortex_rest.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+body = {'role': 'assistant', 'status': 'completed', 'content': [{'type': 'thinking', 'thinking': {'text': 'PRIVATE CHAIN OF T...elay', 'text': 'chunk text'}]}, {'type': 'chart', 'chart': {}}], 'warnings': [{'message': 'tool not accessible'}], ...}
+
+    def parse_agent(body):
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\cortex_rest.py:31: NotImplementedError
+_________ test_token_is_loaded_from_file_and_never_appears_in_results _________
+
+tmp_path = WindowsPath('<PROJECT>/.lab-runtime/pytest/test_token_is_loaded_from_file0')
+
+    def test_token_is_loaded_from_file_and_never_appears_in_results(tmp_path):
+        with pytest.raises(cr.TokenUnavailable):
+>           cr.read_token(tmp_path / "missing.txt")
+
+tests\test_s08_cortex_rest.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<PROJECT>/.lab-runtime/pytest/test_token_is_loaded_from_file0/missing.txt')
+
+    def read_token(path):
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\snowlab\cortex_rest.py:35: NotImplementedError
+=========================== short test summary info ===========================
+FAILED tests/test_s08_cortex_rest.py::test_requests_pin_role_auth_type_and_paths
+FAILED tests/test_s08_cortex_rest.py::test_budget_caps_are_enforced_before_sending_and_persist
+FAILED tests/test_s08_cortex_rest.py::test_one_retry_only_for_retryable_status_and_every_attempt_counts
+FAILED tests/test_s08_cortex_rest.py::test_timeouts_are_unknown_outcomes_counted_and_not_retried
+FAILED tests/test_s08_cortex_rest.py::test_no_retry_when_budget_has_no_room
+FAILED tests/test_s08_cortex_rest.py::test_parse_analyst_extracts_sql_warnings_and_unknown_types
+FAILED tests/test_s08_cortex_rest.py::test_parse_agent_skips_thinking_and_marks_warnings_partial
+FAILED tests/test_s08_cortex_rest.py::test_token_is_loaded_from_file_and_never_appears_in_results
+8 failed in 0.33s
